@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotlight 5 - Unit 8a: Celebrations</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5.0.0/index.min.css" rel="stylesheet">
+<style>
+*{font-family:'Nunito',sans-serif;box-sizing:border-box;}
+body{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;overflow-x:hidden;font-size:1.25rem;}
+.glass{background:rgba(255,255,255,0.95);backdrop-filter:blur(10px);border-radius:24px;}
+.card-hover{transition:all 0.3s ease;}
+.card-hover:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(0,0,0,0.15);}
+.nav-btn{transition:all 0.3s ease;font-size:1.25rem;}
+.nav-btn:hover{transform:scale(1.05);}
+.nav-btn.active{background:#fbbf24;color:#1f2937;transform:scale(1.1);}
+.correct{background:#22c55e!important;color:white!important;}
+.incorrect{background:#ef4444!important;color:white!important;}
+.section-title{font-size:3rem;font-weight:800;}
+.hidden-section{display:none;}
+.visible-section{display:block;}
+input[type="text"],textarea,select{border:3px solid #d1d5db;border-radius:16px;padding:16px 20px;font-size:1.5rem;transition:border-color 0.3s;width:100%;}
+input[type="text"]:focus,textarea:focus,select:focus{border-color:#8b5cf6;outline:none;}
+.match-item{cursor:pointer;transition:all 0.2s;font-size:1.5rem;}
+.match-item.selected{background:#ede9fe;box-shadow:0 0 0 4px #8b5cf6;}
+.match-item.matched{opacity:0.5;pointer-events:none;}
+.drop-zone{transition:all 0.3s;}
+.drop-zone.drag-over{background:#ede9fe;border-color:#8b5cf6;box-shadow:0 0 0 4px #8b5cf6;}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:8px 20px;border-radius:24px;font-weight:700;font-size:1.25rem;}
+.timer{font-variant-numeric:tabular-nums;}
+.vpr-box{border:3px solid #d1d5db;border-radius:20px;padding:28px;}
+.homework-card{border-left:10px solid;}
+.homework-easy{border-left-color:#22c55e;}
+.homework-medium{border-left-color:#f59e0b;}
+.homework-hard{border-left-color:#ef4444;}
+.floating{animation:floating 3s ease-in-out infinite;}
+@keyframes floating{0%,100%{transform:translateY(0);}50%{transform:translateY(-15px);}}
+::-webkit-scrollbar{width:12px;}
+::-webkit-scrollbar-track{background:rgba(255,255,255,0.3);border-radius:6px;}
+::-webkit-scrollbar-thumb{background:rgba(139,92,246,0.7);border-radius:6px;}
+.ws-cell{width:52px;height:52px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:700;border-radius:10px;cursor:pointer;transition:all 0.2s;}
+.quiz-option{cursor:pointer;transition:all 0.2s;}
+.quiz-option:hover{transform:scale(1.02);}
+.letter-tile{width:72px;height:72px;display:flex;align-items:center;justify-content:center;font-size:1.75rem;font-weight:800;border-radius:14px;background:white;box-shadow:0 4px 8px rgba(0,0,0,0.1);cursor:pointer;transition:all 0.2s;}
+.letter-tile:hover{transform:scale(1.1);box-shadow:0 6px 12px rgba(0,0,0,0.2);}
+.letter-tile.used{opacity:0.3;pointer-events:none;}
+.extra-task-card{border:3px solid #e5e7eb;border-radius:20px;padding:24px;margin-bottom:24px;transition:all 0.3s;}
+.extra-task-card:hover{border-color:#8b5cf6;box-shadow:0 10px 25px rgba(139,92,246,0.15);}
+@keyframes confettiFall{0%{transform:translateY(0) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}
+</style>
+</head>
+<body>
+
+<div class="fixed inset-0 z-0">
+<div class="absolute inset-0" style="background:linear-gradient(135deg,#fbc2eb 0%,#a6c1ee 50%,#c3cfe2 100%);"></div>
+<div class="absolute inset-0" style="background-image:url('https://image.qwenlm.ai/public_source/8f64aeac-f513-4cdd-927a-8dae6defc55c/135d96a3c-b388-4b38-bfba-ec99709f2338.png');background-size:cover;background-position:center;opacity:0.1;"></div>
+</div>
+
+<div class="relative z-10 max-w-7xl mx-auto px-4 py-6">
+
+<!-- Header -->
+<header class="glass p-6 mb-8 text-center shadow-2xl">
+<div class="flex items-center justify-center gap-6 flex-wrap">
+<div class="text-8xl floating">🎉</div>
+<div>
+<h1 class="text-6xl md:text-7xl font-extrabold bg-gradient-to-r from-purple-600 via-pink-500 to-orange-400 bg-clip-text text-transparent">Spotlight 5 — Unit 8a</h1>
+<h2 class="text-5xl md:text-6xl font-bold text-gray-700 mt-2">Celebrations</h2>
+<p class="text-2xl text-gray-500 mt-1">Festive Activities &amp; Grammar</p>
+</div>
+<div class="text-8xl floating" style="animation-delay:0.5s;">🎊</div>
+</div>
+<div class="flex justify-center gap-3 mt-6 flex-wrap" id="navButtons">
+<button onclick="showSection('vocabulary')" class="nav-btn active px-8 py-4 rounded-full font-bold bg-white shadow-md" data-section="vocabulary">📚 Vocabulary</button>
+<button onclick="showSection('grammar')" class="nav-btn px-8 py-4 rounded-full font-bold bg-white shadow-md" data-section="grammar">📝 Grammar</button>
+<button onclick="showSection('reading')" class="nav-btn px-8 py-4 rounded-full font-bold bg-white shadow-md" data-section="reading">📖 Reading</button>
+<button onclick="showSection('extra')" class="nav-btn px-8 py-4 rounded-full font-bold bg-white shadow-md" data-section="extra">✨ Extra Tasks</button>
+<button onclick="showSection('test')" class="nav-btn px-8 py-4 rounded-full font-bold bg-white shadow-md" data-section="test">📋 Test</button>
+<button onclick="showSection('homework')" class="nav-btn px-8 py-4 rounded-full font-bold bg-white shadow-md" data-section="homework">🏠 Homework</button>
+</div>
+</header>
+
+<!-- Score Bar -->
+<div class="glass p-5 mb-6 flex items-center justify-between flex-wrap gap-4 shadow-lg">
+<div class="flex items-center gap-4">
+<span class="text-4xl">⭐</span>
+<div><p class="text-base text-gray-500 font-bold">Total Score</p><p class="text-4xl font-extrabold text-purple-600" id="totalScore">0</p></div>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-4xl">🏆</span>
+<div><p class="text-base text-gray-500 font-bold">Completed</p><p class="text-4xl font-extrabold text-green-600" id="completedTasks">0/50</p></div>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-4xl">⏱️</span>
+<div><p class="text-base text-gray-500 font-bold">Time</p><p class="text-4xl font-extrabold text-blue-600 timer" id="timer">00:00</p></div>
+</div>
+<button onclick="resetAll()" class="px-8 py-4 bg-red-500 text-white rounded-xl font-bold hover:bg-red-600 transition shadow-lg text-xl">🔄 Reset</button>
+</div>
+
+<!-- ==================== VOCABULARY ==================== -->
+<div id="section-vocabulary" class="visible-section">
+<div class="glass p-8 mb-8 shadow-2xl">
+<h2 class="section-title text-purple-700 mb-6 flex items-center gap-3">
+<span class="bg-purple-100 p-3 rounded-2xl text-6xl">📚</span>
+Festive Activities
+</h2>
+<p class="text-3xl text-gray-600 mb-8 leading-relaxed">
+<strong>Explanation:</strong> In this lesson we learn about <strong>festive activities</strong> — things people do during celebrations and holidays!
+</p>
+
+<div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+<div class="card-hover bg-gradient-to-br from-orange-100 to-orange-200 rounded-2xl p-6 text-center shadow-lg">
+<img src="https://image.qwenlm.ai/public_source/8f64aeac-f513-4cdd-927a-8dae6defc55c/14ddff6ef-6b80-41f8-bda3-e447b291ab8f.png" alt="light bonfires" class="w-56 h-56 mx-auto mb-4 object-contain rounded-xl bg-white/50 p-2">
+<h3 class="text-3xl font-extrabold text-orange-700">light bonfires</h3>
+<p class="text-2xl text-orange-600 mt-2">разжигать костры</p>
+<p class="text-lg text-gray-500 mt-2 italic">"On Bonfire Night we light bonfires."</p>
+</div>
+<div class="card-hover bg-gradient-to-br from-purple-100 to-purple-200 rounded-2xl p-6 text-center shadow-lg">
+<img src="https://image.qwenlm.ai/public_source/8f64aeac-f513-4cdd-927a-8dae6defc55c/12f128d36-50e0-4167-8ba2-15f6ba399d7b.png" alt="set off fireworks" class="w-56 h-56 mx-auto mb-4 object-contain rounded-xl bg-white/50 p-2">
+<h3 class="text-3xl font-extrabold text-purple-700">set off fireworks</h3>
+<p class="text-2xl text-purple-600 mt-2">запускать фейерверки</p>
+<p class="text-lg text-gray-500 mt-2 italic">"We set off fireworks on New Year's Eve."</p>
+</div>
+<div class="card-hover bg-gradient-to-br from-pink-100 to-pink-200 rounded-2xl p-6 text-center shadow-lg">
+<img src="https://image.qwenlm.ai/public_source/8f64aeac-f513-4cdd-927a-8dae6defc55c/10fa88581-a76d-4902-a9b2-16416b3f6855.png" alt="dress up" class="w-56 h-56 mx-auto mb-4 object-contain rounded-xl bg-white/50 p-2">
+<h3 class="text-3xl font-extrabold text-pink-700">dress up</h3>
+<p class="text-2xl text-pink-600 mt-2">переодеваться в костюмы</p>
+<p class="text-lg text-gray-500 mt-2 italic">"Children dress up for Halloween."</p>
+</div>
+<div class="card-hover bg-gradient-to-br from-blue-100 to-blue-200 rounded-2xl p-6 text-center shadow-lg">
+<img src="https://image.qwenlm.ai/public_source/8f64aeac-f513-4cdd-927a-8dae6defc55c/188f2d087-326c-4fb7-b59f-318a06ec0440.png" alt="street parades" class="w-56 h-56 mx-auto mb-4 object-contain rounded-xl bg-white/50 p-2">
+<h3 class="text-3xl font-extrabold text-blue-700">have street parades</h3>
+<p class="text-2xl text-blue-600 mt-2">устраивать уличные парады</p>
+<p class="text-lg text-gray-500 mt-2 italic">"They have street parades on Victory Day."</p>
+</div>
+<div class="card-hover bg-gradient-to-br from-green-100 to-green-200 rounded-2xl p-6 text-center shadow-lg">
+<img src="https://image.qwenlm.ai/public_source/8f64aeac-f513-4cdd-927a-8dae6defc55c/1ccd1545c-dddb-456e-93a2-e885c758d9ba.png" alt="cook special food" class="w-56 h-56 mx-auto mb-4 object-contain rounded-xl bg-white/50 p-2">
+<h3 class="text-3xl font-extrabold text-green-700">cook special food</h3>
+<p class="text-2xl text-green-600 mt-2">готовить особую еду</p>
+<p class="text-lg text-gray-500 mt-2 italic">"We cook special food for Christmas."</p>
+</div>
+<div class="card-hover bg-gradient-to-br from-yellow-100 to-yellow-200 rounded-2xl p-6 text-center shadow-lg">
+<img src="https://image.qwenlm.ai/public_source/8f64aeac-f513-4cdd-927a-8dae6defc55c/18ecae75d-a0d0-49dc-be30-8c02315493a9.png" alt="exchange gifts" class="w-56 h-56 mx-auto mb-4 object-contain rounded-xl bg-white/50 p-2">
+<h3 class="text-3xl font-extrabold text-yellow-700">exchange gifts</h3>
+<p class="text-2xl text-yellow-600 mt-2">обмениваться подарками</p>
+<p class="text-lg text-gray-500 mt-2 italic">"Friends exchange gifts on birthdays."</p>
+</div>
+<div class="card-hover bg-gradient-to-br from-red-100 to-red-200 rounded-2xl p-6 text-center shadow-lg">
+<img src="https://image.qwenlm.ai/public_source/8f64aeac-f513-4cdd-927a-8dae6defc55c/1b578fb46-d090-482e-a763-df42cbf78515.png" alt="family dinner" class="w-56 h-56 mx-auto mb-4 object-contain rounded-xl bg-white/50 p-2">
+<h3 class="text-3xl font-extrabold text-red-700">have a family dinner</h3>
+<p class="text-2xl text-red-600 mt-2">устраивать семейный ужин</p>
+<p class="text-lg text-gray-500 mt-2 italic">"We have a family dinner on Sunday."</p>
+</div>
+<div class="card-hover bg-gradient-to-br from-indigo-100 to-indigo-200 rounded-2xl p-6 text-center shadow-lg">
+<img src="https://image.qwenlm.ai/public_source/8f64aeac-f513-4cdd-927a-8dae6defc55c/127556e0c-f8bc-4fae-b0f7-f7b21b9eab68.png" alt="decorate the house" class="w-56 h-56 mx-auto mb-4 object-contain rounded-xl bg-white/50 p-2">
+<h3 class="text-3xl font-extrabold text-indigo-700">decorate the house</h3>
+<p class="text-2xl text-indigo-600 mt-2">украшать дом</p>
+<p class="text-lg text-gray-500 mt-2 italic">"We decorate the house for New Year."</p>
+</div>
+</div>
+</div>
+
+<!-- Vocabulary Practice -->
+<div class="glass p-8 mb-8 shadow-2xl">
+<h3 class="text-4xl font-extrabold text-purple-700 mb-6">🎯 Vocabulary Practice</h3>
+
+<div class="mb-10">
+<h4 class="text-3xl font-bold text-gray-700 mb-4">Exercise 1: Match the words</h4>
+<p class="text-xl text-gray-500 mb-4">Click on a word on the left, then click on the matching translation on the right.</p>
+<div class="grid md:grid-cols-2 gap-4">
+<div class="bg-white rounded-xl p-5 shadow-md">
+<h5 class="font-bold text-2xl mb-3 text-purple-600">Words:</h5>
+<div class="space-y-3">
+<div class="match-item bg-orange-50 rounded-lg p-4 text-center font-bold text-2xl" data-match="1" onclick="selectMatch(this)">light bonfires</div>
+<div class="match-item bg-purple-50 rounded-lg p-4 text-center font-bold text-2xl" data-match="2" onclick="selectMatch(this)">set off fireworks</div>
+<div class="match-item bg-pink-50 rounded-lg p-4 text-center font-bold text-2xl" data-match="3" onclick="selectMatch(this)">dress up</div>
+<div class="match-item bg-blue-50 rounded-lg p-4 text-center font-bold text-2xl" data-match="4" onclick="selectMatch(this)">have street parades</div>
+</div>
+</div>
+<div class="bg-white rounded-xl p-5 shadow-md">
+<h5 class="font-bold text-2xl mb-3 text-green-600">Translations:</h5>
+<div class="space-y-3">
+<div class="match-item bg-green-50 rounded-lg p-4 text-center font-bold text-2xl" data-match="3" onclick="selectMatch(this)">переодеваться в костюмы</div>
+<div class="match-item bg-yellow-50 rounded-lg p-4 text-center font-bold text-2xl" data-match="4" onclick="selectMatch(this)">устраивать уличные парады</div>
+<div class="match-item bg-red-50 rounded-lg p-4 text-center font-bold text-2xl" data-match="1" onclick="selectMatch(this)">разжигать костры</div>
+<div class="match-item bg-indigo-50 rounded-lg p-4 text-center font-bold text-2xl" data-match="2" onclick="selectMatch(this)">запускать фейерверки</div>
+</div>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-3"><span class="text-2xl">Score: </span><span class="text-4xl font-bold text-green-600" id="matchScore">0/4</span></div>
+</div>
+
+<div class="mb-10">
+<h4 class="text-3xl font-bold text-gray-700 mb-4">Exercise 2: Fill in the blanks</h4>
+<div class="space-y-5">
+<div class="flex items-center gap-5 bg-white rounded-xl p-6 shadow-md flex-wrap">
+<span class="text-4xl font-bold text-purple-600">1.</span>
+<p class="text-2xl flex-1 min-w-[250px]">On Victory Day we <input type="text" id="fill1" class="w-56 text-2xl" placeholder="______"> in the streets.</p>
+<button onclick="checkFill('fill1','have street parades',this)" class="px-8 py-4 bg-blue-500 text-white rounded-xl font-bold text-xl hover:bg-blue-600">Check</button>
+</div>
+<div class="flex items-center gap-5 bg-white rounded-xl p-6 shadow-md flex-wrap">
+<span class="text-4xl font-bold text-purple-600">2.</span>
+<p class="text-2xl flex-1 min-w-[250px]">We always <input type="text" id="fill2" class="w-56 text-2xl" placeholder="______"> on New Year's Eve.</p>
+<button onclick="checkFill('fill2','set off fireworks',this)" class="px-8 py-4 bg-blue-500 text-white rounded-xl font-bold text-xl hover:bg-blue-600">Check</button>
+</div>
+<div class="flex items-center gap-5 bg-white rounded-xl p-6 shadow-md flex-wrap">
+<span class="text-4xl font-bold text-purple-600">3.</span>
+<p class="text-2xl flex-1 min-w-[250px]">Children love to <input type="text" id="fill3" class="w-56 text-2xl" placeholder="______"> for Halloween.</p>
+<button onclick="checkFill('fill3','dress up',this)" class="px-8 py-4 bg-blue-500 text-white rounded-xl font-bold text-xl hover:bg-blue-600">Check</button>
+</div>
+<div class="flex items-center gap-5 bg-white rounded-xl p-6 shadow-md flex-wrap">
+<span class="text-4xl font-bold text-purple-600">4.</span>
+<p class="text-2xl flex-1 min-w-[250px]">We <input type="text" id="fill4" class="w-56 text-2xl" placeholder="______"> with our relatives on Sunday.</p>
+<button onclick="checkFill('fill4','have a family dinner',this)" class="px-8 py-4 bg-blue-500 text-white rounded-xl font-bold text-xl hover:bg-blue-600">Check</button>
+</div>
+<div class="flex items-center gap-5 bg-white rounded-xl p-6 shadow-md flex-wrap">
+<span class="text-4xl font-bold text-purple-600">5.</span>
+<p class="text-2xl flex-1 min-w-[250px]">On Christmas we <input type="text" id="fill5" class="w-56 text-2xl" placeholder="______"> with our relatives.</p>
+<button onclick="checkFill('fill5','exchange gifts',this)" class="px-8 py-4 bg-blue-500 text-white rounded-xl font-bold text-xl hover:bg-blue-600">Check</button>
+</div>
+<div class="flex items-center gap-5 bg-white rounded-xl p-6 shadow-md flex-wrap">
+<span class="text-4xl font-bold text-purple-600">6.</span>
+<p class="text-2xl flex-1 min-w-[250px]">My mum <input type="text" id="fill6" class="w-56 text-2xl" placeholder="______"> for the celebration.</p>
+<button onclick="checkFill('fill6','cooks special food',this)" class="px-8 py-4 bg-blue-500 text-white rounded-xl font-bold text-xl hover:bg-blue-600">Check</button>
+</div>
+<div class="flex items-center gap-5 bg-white rounded-xl p-6 shadow-md flex-wrap">
+<span class="text-4xl font-bold text-purple-600">7.</span>
+<p class="text-2xl flex-1 min-w-[250px]">We <input type="text" id="fill7" class="w-56 text-2xl" placeholder="______"> with lights and tinsel.</p>
+<button onclick="checkFill('fill7','decorate the house',this)" class="px-8 py-4 bg-blue-500 text-white rounded-xl font-bold text-xl hover:bg-blue-600">Check</button>
+</div>
+<div class="flex items-center gap-5 bg-white rounded-xl p-6 shadow-md flex-wrap">
+<span class="text-4xl font-bold text-purple-600">8.</span>
+<p class="text-2xl flex-1 min-w-[250px]">In winter we <input type="text" id="fill8" class="w-56 text-2xl" placeholder="______"> in the garden.</p>
+<button onclick="checkFill('fill8','light bonfires',this)" class="px-8 py-4 bg-blue-500 text-white rounded-xl font-bold text-xl hover:bg-blue-600">Check</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ==================== GRAMMAR ==================== -->
+<div id="section-grammar" class="hidden-section">
+<div class="glass p-8 mb-8 shadow-2xl">
+<h2 class="section-title text-purple-700 mb-6 flex items-center gap-3">
+<span class="bg-purple-100 p-3 rounded-2xl text-6xl">📝</span>
+Countable &amp; Uncountable Nouns
+</h2>
+
+<div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl p-8 mb-8">
+<h3 class="text-4xl font-extrabold text-gray-800 mb-4">📘 Countable and Uncountable Nouns</h3>
+<div class="grid md:grid-cols-2 gap-8">
+<div class="bg-white rounded-2xl p-6 shadow-lg">
+<h4 class="text-3xl font-bold text-blue-600 mb-3 flex items-center gap-2"><span class="text-5xl">✅</span> Countable Nouns</h4>
+<p class="text-2xl text-gray-600 mb-3">Things you <strong>can count</strong> one by one.</p>
+<ul class="text-2xl space-y-2 text-gray-600">
+<li>🍎 <strong>an apple</strong></li>
+<li>🍌 <strong>a banana</strong></li>
+<li>🍪 <strong>a biscuit</strong></li>
+</ul>
+<div class="mt-4 p-4 bg-blue-100 rounded-xl">
+<p class="font-bold text-blue-800 text-xl">Rule:</p>
+<p class="text-2xl text-blue-700"><strong>a/an</strong> + singular noun</p>
+<p class="text-2xl text-blue-700"><strong>some</strong> + plural noun</p>
+</div>
+</div>
+<div class="bg-white rounded-2xl p-6 shadow-lg">
+<h4 class="text-3xl font-bold text-orange-600 mb-3 flex items-center gap-2"><span class="text-5xl">🔶</span> Uncountable Nouns</h4>
+<p class="text-2xl text-gray-600 mb-3">Substances and materials you <strong>cannot count</strong> individually.</p>
+<ul class="text-2xl space-y-2 text-gray-600">
+<li>🍚 <strong>some rice</strong></li>
+<li>🥛 <strong>some milk</strong></li>
+<li>🍵 <strong>some tea</strong></li>
+</ul>
+<div class="mt-4 p-4 bg-orange-100 rounded-xl">
+<p class="font-bold text-orange-800 text-xl">Rule:</p>
+<p class="text-2xl text-orange-700"><strong>some</strong> + uncountable noun</p>
+<p class="text-2xl text-orange-700">You <strong>cannot</strong> use <strong>a/an</strong>!</p>
+</div>
+</div>
+</div>
+<div class="mt-8 text-center">
+<img src="https://image.qwenlm.ai/public_source/8f64aeac-f513-4cdd-927a-8dae6defc55c/127a74c15-a868-4ffc-99b7-be0c0d4b4a2c.png" alt="countable vs uncountable" class="w-full max-w-3xl mx-auto rounded-2xl shadow-lg">
+</div>
+</div>
+
+<div class="bg-gradient-to-r from-pink-50 to-red-50 rounded-2xl p-8 mb-8">
+<h3 class="text-4xl font-extrabold text-gray-800 mb-4">⚠️ Special Cases — Remember!</h3>
+<div class="grid md:grid-cols-2 gap-6">
+<div class="bg-white rounded-xl p-5 shadow-md">
+<h4 class="text-2xl font-bold text-red-600 mb-2">📌 Plural Only</h4>
+<p class="text-2xl text-gray-600">These words are always plural:</p>
+<div class="flex flex-wrap gap-3 mt-3">
+<span class="badge bg-red-100 text-red-700 text-xl">👖 trousers</span>
+<span class="badge bg-red-100 text-red-700 text-xl">🩳 shorts</span>
+<span class="badge bg-red-100 text-red-700 text-xl">👓 glasses</span>
+<span class="badge bg-red-100 text-red-700 text-xl">👖 jeans</span>
+<span class="badge bg-red-100 text-red-700 text-xl">✂️ scissors</span>
+</div>
+</div>
+<div class="bg-white rounded-xl p-5 shadow-md">
+<h4 class="text-2xl font-bold text-green-600 mb-2">📌 How to choose a / an / some?</h4>
+<p class="text-2xl text-gray-600">Before a vowel sound — <strong>an</strong>:</p>
+<div class="flex flex-wrap gap-3 mt-3">
+<span class="badge bg-green-100 text-green-700 text-xl">🍎 an apple</span>
+<span class="badge bg-green-100 text-green-700 text-xl">🥚 an egg</span>
+</div>
+<p class="text-2xl text-gray-600 mt-3">Before a consonant — <strong>a</strong>:</p>
+<div class="flex flex-wrap gap-3 mt-2">
+<span class="badge bg-green-100 text-green-700 text-xl">🍌 a banana</span>
+<span class="badge bg-green-100 text-green-700 text-xl">🍪 a biscuit</span>
+<span class="badge bg-green-100 text-green-700 text-xl">🥕 a carrot</span>
+</div>
+</div>
+</div>
+</div>
+
+<div class="space-y-8">
+<h3 class="text-4xl font-extrabold text-purple-700">🎯 Grammar Practice</h3>
+
+<div class="bg-white rounded-2xl p-6 shadow-lg">
+<h4 class="text-3xl font-bold text-gray-700 mb-4">Exercise 1: Choose a / an / some</h4>
+<div class="grid md:grid-cols-2 gap-4">
+<div class="flex items-center gap-4 p-5 bg-gray-50 rounded-xl"><span class="text-6xl">🍎</span><div class="flex-1"><p class="text-2xl">___ apple</p><div class="flex gap-2 mt-2"><button onclick="checkGrammar(this,'an')" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200 transition">a</button><button onclick="checkGrammar(this,'an')" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200 transition">an</button><button onclick="checkGrammar(this,'an')" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200 transition">some</button></div></div></div>
+<div class="flex items-center gap-4 p-5 bg-gray-50 rounded-xl"><span class="text-6xl">🍚</span><div class="flex-1"><p class="text-2xl">___ rice</p><div class="flex gap-2 mt-2"><button onclick="checkGrammar(this,'some')" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200 transition">a</button><button onclick="checkGrammar(this,'some')" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200 transition">an</button><button onclick="checkGrammar(this,'some')" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200 transition">some</button></div></div></div>
+<div class="flex items-center gap-4 p-5 bg-gray-50 rounded-xl"><span class="text-6xl">🥔</span><div class="flex-1"><p class="text-2xl">___ potatoes</p><div class="flex gap-2 mt-2"><button onclick="checkGrammar(this,'some')" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200 transition">a</button><button onclick="checkGrammar(this,'some')" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200 transition">an</button><button onclick="checkGrammar(this,'some')" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200 transition">some</button></div></div></div>
+<div class="flex items-center gap-4 p-5 bg-gray-50 rounded-xl"><span class="text-6xl">🍪</span><div class="flex-1"><p class="text-2xl">___ biscuit</p><div class="flex gap-2 mt-2"><button onclick="checkGrammar(this,'a')" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200 transition">a</button><button onclick="checkGrammar(this,'a')" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200 transition">an</button><button onclick="checkGrammar(this,'a')" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200 transition">some</button></div></div></div>
+<div class="flex items-center gap-4 p-5 bg-gray-50 rounded-xl"><span class="text-6xl">🥕</span><div class="flex-1"><p class="text-2xl">___ carrots</p><div class="flex gap-2 mt-2"><button onclick="checkGrammar(this,'some')" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200 transition">a</button><button onclick="checkGrammar(this,'some')" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200 transition">an</button><button onclick="checkGrammar(this,'some')" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200 transition">some</button></div></div></div>
+<div class="flex items-center gap-4 p-5 bg-gray-50 rounded-xl"><span class="text-6xl">🍵</span><div class="flex-1"><p class="text-2xl">___ tea</p><div class="flex gap-2 mt-2"><button onclick="checkGrammar(this,'some')" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200 transition">a</button><button onclick="checkGrammar(this,'some')" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200 transition">an</button><button onclick="checkGrammar(this,'some')" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200 transition">some</button></div></div></div>
+</div>
+<div class="mt-4 flex items-center gap-3"><span class="text-2xl">Score: </span><span class="text-4xl font-bold text-green-600" id="grammarScore">0/6</span></div>
+</div>
+
+<div class="bg-white rounded-2xl p-6 shadow-lg">
+<h4 class="text-3xl font-bold text-gray-700 mb-4">Exercise 2: Countable (C) or Uncountable (U)?</h4>
+<p class="text-xl text-gray-500 mb-4">Click the correct button for each word.</p>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="bg-gray-50 rounded-xl p-4 text-center shadow-md" data-type="C"><span class="text-6xl block mb-2">🍎</span><p class="font-bold text-2xl">apple</p><div class="flex gap-2 justify-center mt-3"><button class="px-5 py-2 bg-blue-100 rounded-full text-xl font-bold hover:bg-blue-200" onclick="event.stopPropagation();classifyCheck(this.parentElement.parentElement,'C')">C</button><button class="px-5 py-2 bg-orange-100 rounded-full text-xl font-bold hover:bg-orange-200" onclick="event.stopPropagation();classifyCheck(this.parentElement.parentElement,'U')">U</button></div></div>
+<div class="bg-gray-50 rounded-xl p-4 text-center shadow-md" data-type="U"><span class="text-6xl block mb-2">💧</span><p class="font-bold text-2xl">water</p><div class="flex gap-2 justify-center mt-3"><button class="px-5 py-2 bg-blue-100 rounded-full text-xl font-bold hover:bg-blue-200" onclick="event.stopPropagation();classifyCheck(this.parentElement.parentElement,'C')">C</button><button class="px-5 py-2 bg-orange-100 rounded-full text-xl font-bold hover:bg-orange-200" onclick="event.stopPropagation();classifyCheck(this.parentElement.parentElement,'U')">U</button></div></div>
+<div class="bg-gray-50 rounded-xl p-4 text-center shadow-md" data-type="C"><span class="text-6xl block mb-2">🍌</span><p class="font-bold text-2xl">banana</p><div class="flex gap-2 justify-center mt-3"><button class="px-5 py-2 bg-blue-100 rounded-full text-xl font-bold hover:bg-blue-200" onclick="event.stopPropagation();classifyCheck(this.parentElement.parentElement,'C')">C</button><button class="px-5 py-2 bg-orange-100 rounded-full text-xl font-bold hover:bg-orange-200" onclick="event.stopPropagation();classifyCheck(this.parentElement.parentElement,'U')">U</button></div></div>
+<div class="bg-gray-50 rounded-xl p-4 text-center shadow-md" data-type="U"><span class="text-6xl block mb-2">🥛</span><p class="font-bold text-2xl">milk</p><div class="flex gap-2 justify-center mt-3"><button class="px-5 py-2 bg-blue-100 rounded-full text-xl font-bold hover:bg-blue-200" onclick="event.stopPropagation();classifyCheck(this.parentElement.parentElement,'C')">C</button><button class="px-5 py-2 bg-orange-100 rounded-full text-xl font-bold hover:bg-orange-200" onclick="event.stopPropagation();classifyCheck(this.parentElement.parentElement,'U')">U</button></div></div>
+<div class="bg-gray-50 rounded-xl p-4 text-center shadow-md" data-type="C"><span class="text-6xl block mb-2">🥚</span><p class="font-bold text-2xl">egg</p><div class="flex gap-2 justify-center mt-3"><button class="px-5 py-2 bg-blue-100 rounded-full text-xl font-bold hover:bg-blue-200" onclick="event.stopPropagation();classifyCheck(this.parentElement.parentElement,'C')">C</button><button class="px-5 py-2 bg-orange-100 rounded-full text-xl font-bold hover:bg-orange-200" onclick="event.stopPropagation();classifyCheck(this.parentElement.parentElement,'U')">U</button></div></div>
+<div class="bg-gray-50 rounded-xl p-4 text-center shadow-md" data-type="U"><span class="text-6xl block mb-2">🍚</span><p class="font-bold text-2xl">rice</p><div class="flex gap-2 justify-center mt-3"><button class="px-5 py-2 bg-blue-100 rounded-full text-xl font-bold hover:bg-blue-200" onclick="event.stopPropagation();classifyCheck(this.parentElement.parentElement,'C')">C</button><button class="px-5 py-2 bg-orange-100 rounded-full text-xl font-bold hover:bg-orange-200" onclick="event.stopPropagation();classifyCheck(this.parentElement.parentElement,'U')">U</button></div></div>
+<div class="bg-gray-50 rounded-xl p-4 text-center shadow-md" data-type="C"><span class="text-6xl block mb-2">🥕</span><p class="font-bold text-2xl">carrot</p><div class="flex gap-2 justify-center mt-3"><button class="px-5 py-2 bg-blue-100 rounded-full text-xl font-bold hover:bg-blue-200" onclick="event.stopPropagation();classifyCheck(this.parentElement.parentElement,'C')">C</button><button class="px-5 py-2 bg-orange-100 rounded-full text-xl font-bold hover:bg-orange-200" onclick="event.stopPropagation();classifyCheck(this.parentElement.parentElement,'U')">U</button></div></div>
+<div class="bg-gray-50 rounded-xl p-4 text-center shadow-md" data-type="C"><span class="text-6xl block mb-2">🍪</span><p class="font-bold text-2xl">biscuit</p><div class="flex gap-2 justify-center mt-3"><button class="px-5 py-2 bg-blue-100 rounded-full text-xl font-bold hover:bg-blue-200" onclick="event.stopPropagation();classifyCheck(this.parentElement.parentElement,'C')">C</button><button class="px-5 py-2 bg-orange-100 rounded-full text-xl font-bold hover:bg-orange-200" onclick="event.stopPropagation();classifyCheck(this.parentElement.parentElement,'U')">U</button></div></div>
+</div>
+<div class="mt-4 flex items-center gap-3"><span class="text-2xl">Score: </span><span class="text-4xl font-bold text-green-600" id="classifyScore">0/8</span></div>
+</div>
+
+<div class="bg-white rounded-2xl p-6 shadow-lg">
+<h4 class="text-3xl font-bold text-gray-700 mb-4">Exercise 3: Choose the correct option</h4>
+<div class="space-y-4">
+<div class="flex items-center gap-4 p-5 bg-gray-50 rounded-xl flex-wrap"><span class="text-4xl font-bold">1.</span><p class="text-2xl flex-1">I'd like ___ rice, please.</p><div class="flex gap-2"><button onclick="checkQuiz(this,'some')" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200">a</button><button onclick="checkQuiz(this,'some')" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200">some</button></div></div>
+<div class="flex items-center gap-4 p-5 bg-gray-50 rounded-xl flex-wrap"><span class="text-4xl font-bold">2.</span><p class="text-2xl flex-1">Can I have ___ apple?</p><div class="flex gap-2"><button onclick="checkQuiz(this,'an')" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200">a</button><button onclick="checkQuiz(this,'an')" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200">an</button></div></div>
+<div class="flex items-center gap-4 p-5 bg-gray-50 rounded-xl flex-wrap"><span class="text-4xl font-bold">3.</span><p class="text-2xl flex-1">We need ___ potatoes for the salad.</p><div class="flex gap-2"><button onclick="checkQuiz(this,'some')" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200">a</button><button onclick="checkQuiz(this,'some')" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200">some</button></div></div>
+<div class="flex items-center gap-4 p-5 bg-gray-50 rounded-xl flex-wrap"><span class="text-4xl font-bold">4.</span><p class="text-2xl flex-1">She wants ___ tea.</p><div class="flex gap-2"><button onclick="checkQuiz(this,'some')" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200">a</button><button onclick="checkQuiz(this,'some')" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200">some</button></div></div>
+<div class="flex items-center gap-4 p-5 bg-gray-50 rounded-xl flex-wrap"><span class="text-4xl font-bold">5.</span><p class="text-2xl flex-1">He eats ___ banana every morning.</p><div class="flex gap-2"><button onclick="checkQuiz(this,'a')" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200">a</button><button onclick="checkQuiz(this,'a')" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200">some</button></div></div>
+</div>
+<div class="mt-4 flex items-center gap-3"><span class="text-2xl">Score: </span><span class="text-4xl font-bold text-green-600" id="quizScore">0/5</span></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ==================== READING ==================== -->
+<div id="section-reading" class="hidden-section">
+<div class="glass p-8 mb-8 shadow-2xl">
+<h2 class="section-title text-purple-700 mb-6 flex items-center gap-3">
+<span class="bg-purple-100 p-3 rounded-2xl text-6xl">📖</span>
+Harvest Festivals Around the World
+</h2>
+
+<div class="mb-10">
+<div class="bg-gradient-to-r from-orange-100 to-red-100 rounded-2xl p-8 shadow-lg">
+<div class="flex items-start gap-6 flex-wrap">
+<div class="flex-1 min-w-[300px]">
+<h3 class="text-4xl font-extrabold text-orange-700 mb-4">🍂 Autumn — Thanksgiving</h3>
+<div class="space-y-3 text-2xl text-gray-700">
+<p>Thanksgiving is a big festival in the USA and Canada. Americans celebrate it in November, and Canadians celebrate it in October. Some cities have parades and people have family dinners. Turkey, sweet potatoes and cranberry sauce are popular foods. On this day there's always some sweet pumpkin pie for dessert.</p>
+</div>
+</div>
+<img src="https://image.qwenlm.ai/public_source/8f64aeac-f513-4cdd-927a-8dae6defc55c/1d70a121f-db54-4b1e-a2dd-9219f2ff8027.png" alt="Thanksgiving" class="w-full md:w-96 rounded-2xl shadow-lg">
+</div>
+</div>
+</div>
+
+<div class="mb-10">
+<div class="bg-gradient-to-r from-yellow-100 to-green-100 rounded-2xl p-8 shadow-lg">
+<div class="flex items-start gap-6 flex-wrap">
+<img src="https://image.qwenlm.ai/public_source/8f64aeac-f513-4cdd-927a-8dae6defc55c/14eac9774-2aff-4dba-98cc-c79afa0552d2.png" alt="Banana Festival" class="w-full md:w-96 rounded-2xl shadow-lg">
+<div class="flex-1 min-w-[300px]">
+<h3 class="text-4xl font-extrabold text-green-700 mb-4">🌸 Spring — Banana Festival</h3>
+<div class="space-y-3 text-2xl text-gray-700">
+<p>In late March or early April, some people in the Philippines celebrate the Banana Festival! This is a harvest festival about different varieties of bananas. During the festival, children dress up in banana costumes and dance in the streets. There is also a cooking competition where cooks use only bananas to make their dishes.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="mb-10">
+<div class="bg-gradient-to-r from-pink-100 to-purple-100 rounded-2xl p-8 shadow-lg">
+<div class="flex items-start gap-6 flex-wrap">
+<div class="flex-1 min-w-[300px]">
+<h3 class="text-4xl font-extrabold text-pink-700 mb-4">🎨 Winter — Holi</h3>
+<div class="space-y-3 text-2xl text-gray-700">
+<p>In Northern India, they celebrate their wheat harvest festival called Holi. A Hindu harvest festival that lasts three days. People throw paint at each other! Farmers decorate their cows with flowers and they light fireworks. It is a very colourful celebration.</p>
+</div>
+</div>
+<img src="https://image.qwenlm.ai/public_source/8f64aeac-f513-4cdd-927a-8dae6defc55c/11e9f1314-c50d-4d8d-8df4-8d2ad4290b55.png" alt="Holi" class="w-full md:w-96 rounded-2xl shadow-lg">
+</div>
+</div>
+</div>
+
+<div class="mb-10">
+<div class="bg-gradient-to-r from-blue-100 to-teal-100 rounded-2xl p-8 shadow-lg">
+<div class="flex items-start gap-6 flex-wrap">
+<img src="https://image.qwenlm.ai/public_source/8f64aeac-f513-4cdd-927a-8dae6defc55c/1d9cb72ca-4d99-425f-a021-7e45131134e1.png" alt="Chuseok" class="w-full md:w-96 rounded-2xl shadow-lg">
+<div class="flex-1 min-w-[300px]">
+<h3 class="text-4xl font-extrabold text-blue-700 mb-4">🌾 Summer — Chuseok</h3>
+<div class="space-y-3 text-2xl text-gray-700">
+<p>Chuseok is the Korean harvest moon festival and an important holiday in Korea. The festival lasts for three days, usually sometime between August and October. Children dress up in traditional clothes. People make sweet rice cakes with fresh fruit. Families get together and have a big dinner.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="bg-white rounded-2xl p-8 shadow-lg">
+<h3 class="text-4xl font-extrabold text-purple-700 mb-6">🎯 Reading Comprehension</h3>
+<div class="space-y-6">
+<div class="bg-gray-50 rounded-xl p-6">
+<p class="text-2xl font-bold mb-3">1. When do Americans celebrate Thanksgiving?</p>
+<div class="flex flex-wrap gap-3">
+<button onclick="checkReading(this,false)" class="px-6 py-3 bg-white rounded-xl shadow-md font-bold text-2xl hover:bg-gray-100">A) October</button>
+<button onclick="checkReading(this,true)" class="px-6 py-3 bg-white rounded-xl shadow-md font-bold text-2xl hover:bg-gray-100">B) November</button>
+<button onclick="checkReading(this,false)" class="px-6 py-3 bg-white rounded-xl shadow-md font-bold text-2xl hover:bg-gray-100">C) December</button>
+</div>
+</div>
+<div class="bg-gray-50 rounded-xl p-6">
+<p class="text-2xl font-bold mb-3">2. What food do people eat at Thanksgiving?</p>
+<div class="flex flex-wrap gap-3">
+<button onclick="checkReading(this,false)" class="px-6 py-3 bg-white rounded-xl shadow-md font-bold text-2xl hover:bg-gray-100">A) Pizza</button>
+<button onclick="checkReading(this,true)" class="px-6 py-3 bg-white rounded-xl shadow-md font-bold text-2xl hover:bg-gray-100">B) Turkey and pumpkin pie</button>
+<button onclick="checkReading(this,false)" class="px-6 py-3 bg-white rounded-xl shadow-md font-bold text-2xl hover:bg-gray-100">C) Sushi</button>
+</div>
+</div>
+<div class="bg-gray-50 rounded-xl p-6">
+<p class="text-2xl font-bold mb-3">3. What do people do at the Banana Festival?</p>
+<div class="flex flex-wrap gap-3">
+<button onclick="checkReading(this,false)" class="px-6 py-3 bg-white rounded-xl shadow-md font-bold text-2xl hover:bg-gray-100">A) Light bonfires</button>
+<button onclick="checkReading(this,false)" class="px-6 py-3 bg-white rounded-xl shadow-md font-bold text-2xl hover:bg-gray-100">B) Throw paint</button>
+<button onclick="checkReading(this,true)" class="px-6 py-3 bg-white rounded-xl shadow-md font-bold text-2xl hover:bg-gray-100">C) Dress up in banana costumes</button>
+</div>
+</div>
+<div class="bg-gray-50 rounded-xl p-6">
+<p class="text-2xl font-bold mb-3">4. Where do people celebrate Holi?</p>
+<div class="flex flex-wrap gap-3">
+<button onclick="checkReading(this,false)" class="px-6 py-3 bg-white rounded-xl shadow-md font-bold text-2xl hover:bg-gray-100">A) Korea</button>
+<button onclick="checkReading(this,true)" class="px-6 py-3 bg-white rounded-xl shadow-md font-bold text-2xl hover:bg-gray-100">B) Northern India</button>
+<button onclick="checkReading(this,false)" class="px-6 py-3 bg-white rounded-xl shadow-md font-bold text-2xl hover:bg-gray-100">C) Philippines</button>
+</div>
+</div>
+<div class="bg-gray-50 rounded-xl p-6">
+<p class="text-2xl font-bold mb-3">5. What do people eat at Chuseok?</p>
+<div class="flex flex-wrap gap-3">
+<button onclick="checkReading(this,false)" class="px-6 py-3 bg-white rounded-xl shadow-md font-bold text-2xl hover:bg-gray-100">A) Turkey</button>
+<button onclick="checkReading(this,false)" class="px-6 py-3 bg-white rounded-xl shadow-md font-bold text-2xl hover:bg-gray-100">B) Bananas</button>
+<button onclick="checkReading(this,true)" class="px-6 py-3 bg-white rounded-xl shadow-md font-bold text-2xl hover:bg-gray-100">C) Sweet rice cakes</button>
+</div>
+</div>
+<div class="bg-gray-50 rounded-xl p-6">
+<p class="text-2xl font-bold mb-3">6. How long does Chuseok last?</p>
+<div class="flex flex-wrap gap-3">
+<button onclick="checkReading(this,false)" class="px-6 py-3 bg-white rounded-xl shadow-md font-bold text-2xl hover:bg-gray-100">A) One day</button>
+<button onclick="checkReading(this,false)" class="px-6 py-3 bg-white rounded-xl shadow-md font-bold text-2xl hover:bg-gray-100">B) Two days</button>
+<button onclick="checkReading(this,true)" class="px-6 py-3 bg-white rounded-xl shadow-md font-bold text-2xl hover:bg-gray-100">C) Three days</button>
+</div>
+</div>
+</div>
+<div class="mt-6 flex items-center gap-3"><span class="text-2xl">Score: </span><span class="text-4xl font-bold text-green-600" id="readingScore">0/6</span></div>
+</div>
+</div>
+</div>
+
+<!-- ==================== EXTRA TASKS ==================== -->
+<div id="section-extra" class="hidden-section">
+<div class="glass p-8 mb-8 shadow-2xl">
+<h2 class="section-title text-purple-700 mb-6 flex items-center gap-3">
+<span class="bg-purple-100 p-3 rounded-2xl text-6xl">✨</span>
+Extra Tasks
+</h2>
+<p class="text-2xl text-gray-600 mb-8">Additional practice to master the unit! Complete all tasks to boost your score.</p>
+
+<!-- Extra Task 1 -->
+<div class="extra-task-card bg-white">
+<h3 class="text-3xl font-extrabold text-purple-700 mb-4">Task 1: Vocabulary in Context</h3>
+<p class="text-xl text-gray-500 mb-4">Choose the correct word to complete the sentence.</p>
+<div class="space-y-5">
+<div class="bg-gray-50 p-5 rounded-xl">
+<p class="text-xl font-bold mb-3">1. During the festival, people ______ in colourful clothes.</p>
+<div class="flex flex-wrap gap-3">
+<button onclick="checkExtra(this, false)" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200">cook</button>
+<button onclick="checkExtra(this, true)" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200">dress up</button>
+<button onclick="checkExtra(this, false)" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200">exchange</button>
+</div>
+</div>
+<div class="bg-gray-50 p-5 rounded-xl">
+<p class="text-xl font-bold mb-3">2. We usually ______ with our grandparents on Sunday.</p>
+<div class="flex flex-wrap gap-3">
+<button onclick="checkExtra(this, true)" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200">have a family dinner</button>
+<button onclick="checkExtra(this, false)" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200">set off fireworks</button>
+<button onclick="checkExtra(this, false)" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200">light bonfires</button>
+</div>
+</div>
+<div class="bg-gray-50 p-5 rounded-xl">
+<p class="text-xl font-bold mb-3">3. Children love to ______ gifts on their birthdays.</p>
+<div class="flex flex-wrap gap-3">
+<button onclick="checkExtra(this, false)" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200">decorate</button>
+<button onclick="checkExtra(this, false)" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200">cook</button>
+<button onclick="checkExtra(this, true)" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200">exchange</button>
+</div>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-3"><span class="text-2xl">Score: </span><span class="text-4xl font-bold text-green-600" id="extra1Score">0/3</span></div>
+</div>
+
+<!-- Extra Task 2 -->
+<div class="extra-task-card bg-white">
+<h3 class="text-3xl font-extrabold text-purple-700 mb-4">Task 2: Grammar Transformation</h3>
+<p class="text-xl text-gray-500 mb-4">Write the correct form (singular/plural) and add a/an/some.</p>
+<div class="space-y-5">
+<div class="flex items-center gap-4 bg-gray-50 p-5 rounded-xl flex-wrap">
+<span class="text-2xl font-bold">1.</span>
+<p class="text-xl flex-1">rice → ______</p>
+<input type="text" id="et2_1" class="w-48 text-xl" placeholder="Answer">
+<button onclick="checkEt2('et2_1','some rice',this)" class="px-6 py-3 bg-blue-500 text-white rounded-xl font-bold text-xl hover:bg-blue-600">Check</button>
+</div>
+<div class="flex items-center gap-4 bg-gray-50 p-5 rounded-xl flex-wrap">
+<span class="text-2xl font-bold">2.</span>
+<p class="text-xl flex-1">egg → ______</p>
+<input type="text" id="et2_2" class="w-48 text-xl" placeholder="Answer">
+<button onclick="checkEt2('et2_2','an egg',this)" class="px-6 py-3 bg-blue-500 text-white rounded-xl font-bold text-xl hover:bg-blue-600">Check</button>
+</div>
+<div class="flex items-center gap-4 bg-gray-50 p-5 rounded-xl flex-wrap">
+<span class="text-2xl font-bold">3.</span>
+<p class="text-xl flex-1">banana → ______</p>
+<input type="text" id="et2_3" class="w-48 text-xl" placeholder="Answer">
+<button onclick="checkEt2('et2_3','a banana',this)" class="px-6 py-3 bg-blue-500 text-white rounded-xl font-bold text-xl hover:bg-blue-600">Check</button>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-3"><span class="text-2xl">Score: </span><span class="text-4xl font-bold text-green-600" id="extra2Score">0/3</span></div>
+</div>
+
+<!-- Extra Task 3 -->
+<div class="extra-task-card bg-white">
+<h3 class="text-3xl font-extrabold text-purple-700 mb-4">Task 3: True, False or Not Stated?</h3>
+<p class="text-xl text-gray-500 mb-4">Read the statement and choose the correct option.</p>
+<div class="space-y-5">
+<div class="bg-gray-50 p-5 rounded-xl">
+<p class="text-xl font-bold mb-3">1. The Banana Festival is in South America.</p>
+<div class="flex flex-wrap gap-3">
+<button onclick="checkEt3(this, 'False')" class="px-6 py-3 bg-yellow-100 rounded-lg font-bold text-xl hover:bg-yellow-200">True</button>
+<button onclick="checkEt3(this, 'False')" class="px-6 py-3 bg-red-100 rounded-lg font-bold text-xl hover:bg-red-200">False</button>
+<button onclick="checkEt3(this, 'False')" class="px-6 py-3 bg-blue-100 rounded-lg font-bold text-xl hover:bg-blue-200">Not Stated</button>
+</div>
+<p class="text-base text-gray-500 mt-2 hidden">Correct: False (It's in the Philippines, Asia)</p>
+</div>
+<div class="bg-gray-50 p-5 rounded-xl">
+<p class="text-xl font-bold mb-3">2. Chuseok lasts for three days.</p>
+<div class="flex flex-wrap gap-3">
+<button onclick="checkEt3(this, 'True')" class="px-6 py-3 bg-yellow-100 rounded-lg font-bold text-xl hover:bg-yellow-200">True</button>
+<button onclick="checkEt3(this, 'True')" class="px-6 py-3 bg-red-100 rounded-lg font-bold text-xl hover:bg-red-200">False</button>
+<button onclick="checkEt3(this, 'True')" class="px-6 py-3 bg-blue-100 rounded-lg font-bold text-xl hover:bg-blue-200">Not Stated</button>
+</div>
+<p class="text-base text-gray-500 mt-2 hidden">Correct: True</p>
+</div>
+<div class="bg-gray-50 p-5 rounded-xl">
+<p class="text-xl font-bold mb-3">3. People eat pumpkin pie during Holi.</p>
+<div class="flex flex-wrap gap-3">
+<button onclick="checkEt3(this, 'False')" class="px-6 py-3 bg-yellow-100 rounded-lg font-bold text-xl hover:bg-yellow-200">True</button>
+<button onclick="checkEt3(this, 'False')" class="px-6 py-3 bg-red-100 rounded-lg font-bold text-xl hover:bg-red-200">False</button>
+<button onclick="checkEt3(this, 'False')" class="px-6 py-3 bg-blue-100 rounded-lg font-bold text-xl hover:bg-blue-200">Not Stated</button>
+</div>
+<p class="text-base text-gray-500 mt-2 hidden">Correct: False (They eat rice cakes at Chuseok, pumpkin pie at Thanksgiving)</p>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-3"><span class="text-2xl">Score: </span><span class="text-4xl font-bold text-green-600" id="extra3Score">0/3</span></div>
+</div>
+
+<!-- Extra Task 4 -->
+<div class="extra-task-card bg-white">
+<h3 class="text-3xl font-extrabold text-purple-700 mb-4">Task 4: Odd One Out</h3>
+<p class="text-xl text-gray-500 mb-4">Find the word that doesn't belong to the group.</p>
+<div class="space-y-5">
+<div class="bg-gray-50 p-5 rounded-xl">
+<p class="text-xl font-bold mb-3">1. Group: Countable Nouns</p>
+<div class="flex flex-wrap gap-3">
+<button onclick="checkEt4(this, true)" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200">apple</button>
+<button onclick="checkEt4(this, false)" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200">rice</button>
+<button onclick="checkEt4(this, true)" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200">carrot</button>
+</div>
+</div>
+<div class="bg-gray-50 p-5 rounded-xl">
+<p class="text-xl font-bold mb-3">2. Group: Festive Activities</p>
+<div class="flex flex-wrap gap-3">
+<button onclick="checkEt4(this, true)" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200">decorate the house</button>
+<button onclick="checkEt4(this, false)" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200">go to school</button>
+<button onclick="checkEt4(this, true)" class="px-6 py-3 bg-purple-100 rounded-lg font-bold text-xl hover:bg-purple-200">have a family dinner</button>
+</div>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-3"><span class="text-2xl">Score: </span><span class="text-4xl font-bold text-green-600" id="extra4Score">0/2</span></div>
+</div>
+</div>
+</div>
+
+<!-- ==================== TEST ==================== -->
+<div id="section-test" class="hidden-section">
+<div class="glass p-8 mb-8 shadow-2xl">
+<h2 class="section-title text-purple-700 mb-6 flex items-center gap-3">
+<span class="bg-purple-100 p-3 rounded-2xl text-6xl">📋</span>
+Test Tasks
+</h2>
+<div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl p-6 mb-8">
+<p class="text-xl text-gray-700"><strong>Test</strong> — These tasks will help you check your knowledge!</p>
+</div>
+
+<div class="vpr-box mb-8">
+<h3 class="text-3xl font-extrabold text-gray-800 mb-4">Task 1: Vocabulary Matching</h3>
+<p class="text-xl text-gray-600 mb-4">Match the words with their definitions.</p>
+<div class="grid md:grid-cols-2 gap-6">
+<div class="bg-white rounded-xl p-5 shadow-md">
+<h4 class="font-bold text-2xl mb-3">Words:</h4>
+<div class="space-y-3">
+<div class="flex items-center gap-3"><span class="font-bold text-2xl">1.</span><select id="vpr2_1" class="flex-1 text-xl"><option value="">Choose...</option><option value="B">bonfire</option><option value="D">fireworks</option><option value="A">parade</option><option value="E">harvest</option><option value="C">costume</option></select></div>
+<div class="flex items-center gap-3"><span class="font-bold text-2xl">2.</span><select id="vpr2_2" class="flex-1 text-xl"><option value="">Choose...</option><option value="B">bonfire</option><option value="D">fireworks</option><option value="A">parade</option><option value="E">harvest</option><option value="C">costume</option></select></div>
+<div class="flex items-center gap-3"><span class="font-bold text-2xl">3.</span><select id="vpr2_3" class="flex-1 text-xl"><option value="">Choose...</option><option value="B">bonfire</option><option value="D">fireworks</option><option value="A">parade</option><option value="E">harvest</option><option value="C">costume</option></select></div>
+<div class="flex items-center gap-3"><span class="font-bold text-2xl">4.</span><select id="vpr2_4" class="flex-1 text-xl"><option value="">Choose...</option><option value="B">bonfire</option><option value="D">fireworks</option><option value="A">parade</option><option value="E">harvest</option><option value="C">costume</option></select></div>
+<div class="flex items-center gap-3"><span class="font-bold text-2xl">5.</span><select id="vpr2_5" class="flex-1 text-xl"><option value="">Choose...</option><option value="B">bonfire</option><option value="D">fireworks</option><option value="A">parade</option><option value="E">harvest</option><option value="C">costume</option></select></div>
+</div>
+</div>
+<div class="bg-white rounded-xl p-5 shadow-md">
+<h4 class="font-bold text-2xl mb-3">Definitions:</h4>
+<div class="space-y-3 text-xl">
+<p><strong>A.</strong> A public celebration with people walking in the street</p>
+<p><strong>B.</strong> A large outdoor fire</p>
+<p><strong>C.</strong> Special clothes you wear for a party</p>
+<p><strong>D.</strong> Explosions in the sky that make beautiful patterns</p>
+<p><strong>E.</strong> Collecting crops from fields</p>
+</div>
+</div>
+</div>
+<button onclick="checkVPR1()" class="mt-4 px-8 py-4 bg-blue-500 text-white rounded-xl font-bold text-xl hover:bg-blue-600">✓ Check</button>
+<div class="mt-4 hidden" id="vpr1Result"><p class="text-2xl font-bold" id="vpr1ResultText"></p></div>
+</div>
+
+<div class="vpr-box mb-8">
+<h3 class="text-3xl font-extrabold text-gray-800 mb-4">Task 2: Grammar — Fill in a / an / some</h3>
+<p class="text-xl text-gray-600 mb-4">Write a, an or some in the gaps.</p>
+<div class="space-y-5">
+<div class="bg-white rounded-xl p-5 shadow-md"><p class="text-xl">1. I want ___ apple and ___ banana.</p><div class="flex gap-4 mt-3"><input type="text" id="vpr3_1a" class="w-32 text-xl" placeholder="___"><input type="text" id="vpr3_1b" class="w-32 text-xl" placeholder="___"></div></div>
+<div class="bg-white rounded-xl p-5 shadow-md"><p class="text-xl">2. We need ___ rice and ___ potatoes.</p><div class="flex gap-4 mt-3"><input type="text" id="vpr3_2a" class="w-32 text-xl" placeholder="___"><input type="text" id="vpr3_2b" class="w-32 text-xl" placeholder="___"></div></div>
+<div class="bg-white rounded-xl p-5 shadow-md"><p class="text-xl">3. She bought ___ biscuit and ___ tea.</p><div class="flex gap-4 mt-3"><input type="text" id="vpr3_3a" class="w-32 text-xl" placeholder="___"><input type="text" id="vpr3_3b" class="w-32 text-xl" placeholder="___"></div></div>
+<div class="bg-white rounded-xl p-5 shadow-md"><p class="text-xl">4. Can I have ___ egg and ___ carrots?</p><div class="flex gap-4 mt-3"><input type="text" id="vpr3_4a" class="w-32 text-xl" placeholder="___"><input type="text" id="vpr3_4b" class="w-32 text-xl" placeholder="___"></div></div>
+</div>
+<button onclick="checkVPR2()" class="mt-4 px-8 py-4 bg-blue-500 text-white rounded-xl font-bold text-xl hover:bg-blue-600">✓ Check</button>
+<div class="mt-4 hidden" id="vpr2Result"><p class="text-2xl font-bold" id="vpr2ResultText"></p></div>
+</div>
+
+<div class="vpr-box">
+<h3 class="text-3xl font-extrabold text-gray-800 mb-4">Task 3: Reading — True or False</h3>
+<p class="text-xl text-gray-600 mb-4">Choose True or False.</p>
+<div class="space-y-5">
+<div class="bg-white rounded-xl p-5 shadow-md"><p class="font-bold text-xl mb-3">1. Thanksgiving is celebrated in the Philippines.</p><div class="flex gap-4"><button onclick="checkVPR3(this,1,false)" class="px-8 py-3 bg-gray-100 rounded-lg font-bold text-xl hover:bg-gray-200">True</button><button onclick="checkVPR3(this,1,true)" class="px-8 py-3 bg-gray-100 rounded-lg font-bold text-xl hover:bg-gray-200">False</button></div></div>
+<div class="bg-white rounded-xl p-5 shadow-md"><p class="font-bold text-xl mb-3">2. Holi lasts for three days.</p><div class="flex gap-4"><button onclick="checkVPR3(this,2,true)" class="px-8 py-3 bg-gray-100 rounded-lg font-bold text-xl hover:bg-gray-200">True</button><button onclick="checkVPR3(this,2,false)" class="px-8 py-3 bg-gray-100 rounded-lg font-bold text-xl hover:bg-gray-200">False</button></div></div>
+<div class="bg-white rounded-xl p-5 shadow-md"><p class="font-bold text-xl mb-3">3. People wear banana costumes at Chuseok.</p><div class="flex gap-4"><button onclick="checkVPR3(this,3,false)" class="px-8 py-3 bg-gray-100 rounded-lg font-bold text-xl hover:bg-gray-200">True</button><button onclick="checkVPR3(this,3,true)" class="px-8 py-3 bg-gray-100 rounded-lg font-bold text-xl hover:bg-gray-200">False</button></div></div>
+<div class="bg-white rounded-xl p-5 shadow-md"><p class="font-bold text-xl mb-3">4. Canadians celebrate Thanksgiving in October.</p><div class="flex gap-4"><button onclick="checkVPR3(this,4,true)" class="px-8 py-3 bg-gray-100 rounded-lg font-bold text-xl hover:bg-gray-200">True</button><button onclick="checkVPR3(this,4,false)" class="px-8 py-3 bg-gray-100 rounded-lg font-bold text-xl hover:bg-gray-200">False</button></div></div>
+<div class="bg-white rounded-xl p-5 shadow-md"><p class="font-bold text-xl mb-3">5. People eat sweet rice cakes at Chuseok.</p><div class="flex gap-4"><button onclick="checkVPR3(this,5,true)" class="px-8 py-3 bg-gray-100 rounded-lg font-bold text-xl hover:bg-gray-200">True</button><button onclick="checkVPR3(this,5,false)" class="px-8 py-3 bg-gray-100 rounded-lg font-bold text-xl hover:bg-gray-200">False</button></div></div>
+</div>
+<div class="mt-4"><span class="text-2xl">Score: <span class="font-bold text-green-600" id="vpr3Score">0/5</span></span></div>
+</div>
+</div>
+</div>
+
+<!-- ==================== HOMEWORK ==================== -->
+<div id="section-homework" class="hidden-section">
+<div class="glass p-8 mb-8 shadow-2xl">
+<h2 class="section-title text-purple-700 mb-6 flex items-center gap-3">
+<span class="bg-purple-100 p-3 rounded-2xl text-6xl">🏠</span>
+Homework — 3 Levels
+</h2>
+
+<div class="homework-card homework-easy bg-gradient-to-r from-green-50 to-emerald-50 rounded-2xl p-8 mb-8 shadow-lg">
+<div class="flex items-center gap-4 mb-6 flex-wrap">
+<span class="text-7xl">🟢</span>
+<div><h3 class="text-4xl font-extrabold text-green-700">Level 1: Easy</h3><p class="text-2xl text-green-600">Basic knowledge practice</p></div>
+<span class="badge bg-green-200 text-green-800 text-xl px-6 py-3 ml-auto">~15 minutes</span>
+</div>
+<div class="space-y-6 text-2xl">
+<div class="bg-white rounded-xl p-5 shadow-md">
+<h4 class="font-bold text-green-700 text-3xl mb-3">📝 Task 1: Vocabulary</h4>
+<p class="mb-2 text-2xl">Write 8 new words with their Russian translation and draw a picture for each:</p>
+<div class="grid md:grid-cols-2 gap-2 text-gray-600 text-2xl">
+<p>1. light bonfires — разжигать костры</p>
+<p>2. set off fireworks — запускать фейерверки</p>
+<p>3. dress up — переодеваться</p>
+<p>4. have street parades — устраивать парады</p>
+<p>5. cook special food — готовить особую еду</p>
+<p>6. exchange gifts — обмениваться подарками</p>
+<p>7. have a family dinner — семейный ужин</p>
+<p>8. decorate the house — украшать дом</p>
+</div>
+</div>
+<div class="bg-white rounded-xl p-5 shadow-md">
+<h4 class="font-bold text-green-700 text-3xl mb-3">📝 Task 2: Grammar Table</h4>
+<div class="overflow-x-auto">
+<table class="w-full mt-3 text-2xl">
+<thead><tr class="bg-green-100"><th class="p-4 border text-left">Word</th><th class="p-4 border text-left">C / U</th><th class="p-4 border text-left">a / an / some</th></tr></thead>
+<tbody>
+<tr><td class="p-4 border">apple</td><td class="p-4 border">C</td><td class="p-4 border">an apple</td></tr>
+<tr><td class="p-4 border">rice</td><td class="p-4 border">U</td><td class="p-4 border">some rice</td></tr>
+<tr><td class="p-4 border">banana</td><td class="p-4 border">C</td><td class="p-4 border">a banana</td></tr>
+<tr><td class="p-4 border">water</td><td class="p-4 border">U</td><td class="p-4 border">some water</td></tr>
+<tr><td class="p-4 border">biscuit</td><td class="p-4 border">C</td><td class="p-4 border">a biscuit</td></tr>
+<tr><td class="p-4 border">milk</td><td class="p-4 border">U</td><td class="p-4 border">some milk</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="bg-white rounded-xl p-5 shadow-md">
+<h4 class="font-bold text-green-700 text-3xl mb-3">📝 Task 3: Reading</h4>
+<p class="text-2xl">Read the text again and answer the questions in your notebook:</p>
+<ol class="list-decimal ml-6 mt-3 space-y-2 text-gray-600 text-2xl">
+<li>When do Americans celebrate Thanksgiving?</li>
+<li>What food do people eat at Thanksgiving?</li>
+<li>Where is the Banana Festival?</li>
+</ol>
+</div>
+</div>
+</div>
+
+<div class="homework-card homework-medium bg-gradient-to-r from-yellow-50 to-amber-50 rounded-2xl p-8 mb-8 shadow-lg">
+<div class="flex items-center gap-4 mb-6 flex-wrap">
+<span class="text-7xl">🟡</span>
+<div><h3 class="text-4xl font-extrabold text-yellow-700">Level 2: Medium</h3><p class="text-2xl text-yellow-600">Deeper practice</p></div>
+<span class="badge bg-yellow-200 text-yellow-800 text-xl px-6 py-3 ml-auto">~25 minutes</span>
+</div>
+<div class="space-y-6 text-2xl">
+<div class="bg-white rounded-xl p-5 shadow-md">
+<h4 class="font-bold text-yellow-700 text-3xl mb-3">📝 Task 1: Sentences</h4>
+<p class="text-2xl">Write 6 sentences using the new vocabulary and grammar:</p>
+<div class="space-y-3 mt-3">
+<p class="bg-yellow-50 p-4 rounded-lg text-2xl">1. We <strong>set off fireworks</strong> on New Year's Eve.</p>
+<p class="bg-yellow-50 p-4 rounded-lg text-2xl">2. I'd like <strong>an apple</strong> and <strong>some rice</strong>, please.</p>
+<p class="bg-yellow-50 p-4 rounded-lg text-2xl">3. Children <strong>dress up</strong> for Halloween.</p>
+<p class="bg-yellow-50 p-4 rounded-lg text-2xl">4. We <strong>have a family dinner</strong> every Sunday.</p>
+<p class="bg-yellow-50 p-4 rounded-lg text-2xl">5. Can I have <strong>a banana</strong>?</p>
+<p class="bg-yellow-50 p-4 rounded-lg text-2xl">6. They <strong>decorate the house</strong> for Christmas.</p>
+</div>
+</div>
+<div class="bg-white rounded-xl p-5 shadow-md">
+<h4 class="font-bold text-yellow-700 text-3xl mb-3">📝 Task 2: Mini Project</h4>
+<p class="text-2xl">Write 5-6 sentences about your favourite festival:</p>
+<div class="bg-yellow-50 p-4 rounded-xl mt-3">
+<p class="font-bold mb-2 text-2xl">Example (Thanksgiving):</p>
+<p class="text-gray-600 text-2xl">Thanksgiving is a big festival in the USA. Americans celebrate it in November. People have a family dinner with turkey and pumpkin pie. They eat cranberry sauce and potatoes. It is a very popular celebration.</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="homework-card homework-hard bg-gradient-to-r from-red-50 to-rose-50 rounded-2xl p-8 shadow-lg">
+<div class="flex items-center gap-4 mb-6 flex-wrap">
+<span class="text-7xl">🔴</span>
+<div><h3 class="text-4xl font-extrabold text-red-700">Level 3: Hard</h3><p class="text-2xl text-red-600">For advanced students</p></div>
+<span class="badge bg-red-200 text-red-800 text-xl px-6 py-3 ml-auto">~40 minutes</span>
+</div>
+<div class="space-y-6 text-2xl">
+<div class="bg-white rounded-xl p-5 shadow-md">
+<h4 class="font-bold text-red-700 text-3xl mb-3">📝 Task 1: Creative Writing</h4>
+<p class="text-2xl">Write a short text (60-80 words) about your favourite celebration. Include:</p>
+<ul class="list-disc ml-6 mt-2 text-gray-600 space-y-1 text-2xl">
+<li>Name of the festival and when it is celebrated</li>
+<li>What people do (use new vocabulary)</li>
+<li>What food they eat (use a/an/some)</li>
+<li>Why you like this festival</li>
+</ul>
+</div>
+<div class="bg-white rounded-xl p-5 shadow-md">
+<h4 class="font-bold text-red-700 text-3xl mb-3">📝 Task 2: Research Project</h4>
+<p class="text-2xl">Find another harvest festival on the Internet and write about it:</p>
+<div class="bg-red-50 p-4 rounded-xl mt-3 text-2xl">
+<p class="font-bold mb-2">Template:</p>
+<p class="text-gray-600">1. Name: ___ 2. Country: ___ 3. When: ___</p>
+<p class="text-gray-600">4. What people do: ___ 5. Special food: ___</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+
+<div id="confettiContainer" class="fixed inset-0 pointer-events-none z-50"></div>
+
+<script>
+let totalScore=0,completedTasks=0,seconds=0,timerInterval;
+timerInterval=setInterval(()=>{seconds++;const m=String(Math.floor(seconds/60)).padStart(2,'0'),s=String(seconds%60).padStart(2,'0');document.getElementById('timer').textContent=m+':'+s;},1000);
+function addScore(p){totalScore+=p;const el=document.getElementById('totalScore');el.textContent=totalScore;el.style.transform='scale(1.3)';setTimeout(()=>el.style.transform='scale(1)',300);}
+function incrementCompleted(){completedTasks++;document.getElementById('completedTasks').textContent=completedTasks+'/50';}
+function showSection(id){document.querySelectorAll('[id^="section-"]').forEach(e=>{e.classList.add('hidden-section');e.classList.remove('visible-section');});document.getElementById('section-'+id).classList.remove('hidden-section');document.getElementById('section-'+id).classList.add('visible-section');document.querySelectorAll('.nav-btn').forEach(b=>{b.classList.remove('active');if(b.dataset.section===id)b.classList.add('active');});window.scrollTo({top:0,behavior:'smooth'});}
+function resetAll(){location.reload();}
+function launchConfetti(){const c=document.getElementById('confettiContainer');const colors=['#ff6b6b','#ffd93d','#6bcb77','#4d96ff','#ff6eb4','#a66cff'];for(let i=0;i<60;i++){const d=document.createElement('div');d.style.cssText='position:fixed;width:'+(Math.random()*12+6)+'px;height:'+(Math.random()*12+6)+'px;background:'+colors[Math.floor(Math.random()*colors.length)]+';left:'+Math.random()*100+'vw;top:-10px;border-radius:'+(Math.random()>.5?'50%':'0')+';pointer-events:none;z-index:9999;animation:confettiFall '+(Math.random()*2+2)+'s linear forwards;';c.appendChild(d);}setTimeout(()=>c.innerHTML='',4000);}
+
+// VOCAB MATCH
+let selectedMatch=null,matchScoreVal=0;
+function selectMatch(el){if(el.classList.contains('matched'))return;if(!selectedMatch){selectedMatch=el;el.classList.add('selected');}else{if(selectedMatch.dataset.match===el.dataset.match&&selectedMatch!==el){selectedMatch.classList.add('matched','correct');el.classList.add('matched','correct');matchScoreVal++;document.getElementById('matchScore').textContent=matchScoreVal+'/4';addScore(10);incrementCompleted();if(matchScoreVal===4)launchConfetti();}else{selectedMatch.classList.remove('selected');selectedMatch.classList.add('shake');el.classList.add('shake');setTimeout(()=>{selectedMatch.classList.remove('shake');el.classList.remove('shake');},500);}selectedMatch.classList.remove('selected');selectedMatch=null;}}
+
+// FILL BLANKS
+function checkFill(id,ans,btn){const inp=document.getElementById(id);if(inp.value.toLowerCase().trim()===ans.toLowerCase()){inp.classList.add('correct');btn.classList.add('correct');addScore(5);incrementCompleted();}else{inp.classList.add('shake');setTimeout(()=>inp.classList.remove('shake'),500);}}
+
+// GRAMMAR
+let grammarScoreVal=0;
+function checkGrammar(btn,corr){const p=btn.parentElement;p.querySelectorAll('button').forEach(b=>b.disabled=true);if(btn.textContent===corr){btn.classList.add('correct');grammarScoreVal++;addScore(5);}else{btn.classList.add('incorrect');p.querySelectorAll('button').forEach(b=>{if(b.textContent===corr)b.classList.add('correct');});}document.getElementById('grammarScore').textContent=grammarScoreVal+'/6';if(grammarScoreVal===6){incrementCompleted();launchConfetti();}}
+
+// CLASSIFY
+let classifyScoreVal=0;
+function classifyCheck(el,choice){if(el.classList.contains('matched'))return;el.classList.add('matched');if(choice===el.dataset.type){el.classList.add('correct');classifyScoreVal++;addScore(5);}else{el.classList.add('incorrect');}document.getElementById('classifyScore').textContent=classifyScoreVal+'/8';if(classifyScoreVal===8){incrementCompleted();launchConfetti();}}
+
+// QUIZ
+let quizScoreVal=0;
+function checkQuiz(btn,corr){const p=btn.parentElement;p.querySelectorAll('button').forEach(b=>b.disabled=true);if(btn.textContent===corr){btn.classList.add('correct');quizScoreVal++;addScore(5);}else{btn.classList.add('incorrect');p.querySelectorAll('button').forEach(b=>{if(b.textContent===corr)b.classList.add('correct');});}document.getElementById('quizScore').textContent=quizScoreVal+'/5';if(quizScoreVal===5){incrementCompleted();launchConfetti();}}
+
+// READING
+let readingScoreVal=0;
+function checkReading(btn,isCorr){const p=btn.parentElement;p.querySelectorAll('button').forEach(b=>b.disabled=true);if(isCorr){btn.classList.add('correct');readingScoreVal++;addScore(5);}else{btn.classList.add('incorrect');}document.getElementById('readingScore').textContent=readingScoreVal+'/6';if(readingScoreVal===6){incrementCompleted();launchConfetti();}}
+
+// EXTRA TASKS
+let et1Score=0;
+function checkExtra(btn,isCorr){const p=btn.parentElement;p.querySelectorAll('button').forEach(b=>b.disabled=true);if(isCorr){btn.classList.add('correct');et1Score++;addScore(5);}else{btn.classList.add('incorrect');p.querySelectorAll('button').forEach(b=>{if(b.textContent==='dress up'||b.textContent==='have a family dinner'||b.textContent==='exchange')b.classList.add('correct');});}document.getElementById('extra1Score').textContent=et1Score+'/3';if(et1Score===3){incrementCompleted();launchConfetti();}}
+
+let et2Score=0;
+function checkEt2(id,ans,btn){const inp=document.getElementById(id);if(inp.value.toLowerCase().trim()===ans.toLowerCase()){inp.classList.add('correct');btn.classList.add('correct');et2Score++;addScore(5);document.getElementById('extra2Score').textContent=et2Score+'/3';if(et2Score===3){incrementCompleted();launchConfetti();}}else{inp.classList.add('shake');setTimeout(()=>inp.classList.remove('shake'),500);}}
+
+let et3Score=0;
+function checkEt3(btn,ans){const p=btn.parentElement;p.querySelectorAll('button').forEach(b=>b.disabled=true);const hint=p.querySelector('p.text-base');if(hint)hint.classList.remove('hidden');if(btn.textContent===ans){btn.classList.add('correct');et3Score++;addScore(5);}else{btn.classList.add('incorrect');}document.getElementById('extra3Score').textContent=et3Score+'/3';if(et3Score===3){incrementCompleted();launchConfetti();}}
+
+let et4Score=0;
+function checkEt4(btn,isCorr){const p=btn.parentElement;p.querySelectorAll('button').forEach(b=>b.disabled=true);if(isCorr){btn.classList.add('correct');et4Score++;addScore(5);}else{btn.classList.add('incorrect');}document.getElementById('extra4Score').textContent=et4Score+'/2';if(et4Score===2){incrementCompleted();launchConfetti();}}
+
+// TEST
+function checkVPR1(){const ans={'vpr2_1':'B','vpr2_2':'D','vpr2_3':'A','vpr2_4':'E','vpr2_5':'C'};let s=0;Object.entries(ans).forEach(([id,cor])=>{if(document.getElementById(id).value===cor)s++;});document.getElementById('vpr1Result').classList.remove('hidden');document.getElementById('vpr1ResultText').textContent='Result: '+s+'/5'+(s===5?' 🎉 Great!':s>=3?' 👍 Good!':' 💪 Try again!');addScore(s*10);if(s===5){incrementCompleted();launchConfetti();}}
+function checkVPR2(){const ans={'vpr3_1a':'an','vpr3_1b':'a','vpr3_2a':'some','vpr3_2b':'some','vpr3_3a':'a','vpr3_3b':'some','vpr3_4a':'an','vpr3_4b':'some'};let s=0;Object.entries(ans).forEach(([id,cor])=>{if(document.getElementById(id).value.toLowerCase().trim()===cor)s++;});document.getElementById('vpr2Result').classList.remove('hidden');document.getElementById('vpr2ResultText').textContent='Result: '+s+'/8'+(s===8?' 🎉 Great!':s>=5?' 👍 Good!':' 💪 Try again!');addScore(s*5);if(s===8){incrementCompleted();launchConfetti();}}
+let vpr3s=0;
+function checkVPR3(btn,qn,isCorr){btn.parentElement.querySelectorAll('button').forEach(b=>b.disabled=true);if(isCorr){btn.classList.add('correct');vpr3s++;addScore(5);}else{btn.classList.add('incorrect');}document.getElementById('vpr3Score').textContent=vpr3s+'/5';if(vpr3s===5){incrementCompleted();launchConfetti();}}
+
+document.addEventListener('DOMContentLoaded',()=>{});
+</script>
+</body>
+</html>
+
